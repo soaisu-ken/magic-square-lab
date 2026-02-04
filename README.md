@@ -1,5 +1,220 @@
 # magic-square-lab
 
+# 4×4 Magic Square Discovery Lab
+
+An interactive web application for discovering, analyzing, and classifying 4×4 magic squares with advanced mathematical analysis.
+
+![Magic Square Discovery Lab](https://img.shields.io/badge/magic_squares-7040-blue)
+![Python](https://img.shields.io/badge/python-3.8+-green)
+![License](https://img.shields.io/badge/license-MIT-orange)
+
+## 🎯 Overview
+
+This application allows users to explore the fascinating world of 4×4 magic squares through an interactive interface. It features:
+
+- **Complete Database**: All 7,040 possible 4×4 magic squares
+- **Advanced Classification**: Uses APD (Alternating Power Difference) theory and matrix analysis
+- **Real-time Analysis**: Instant classification and mathematical property calculation
+- **Beautiful UI**: Game-like rarity system with stunning visual effects
+
+## ✨ Features
+
+### Input Methods
+- **Manual Input**: Click number palette (1-16) to fill cells
+- **Copy & Paste**: Paste 4×4 data directly from Excel or spreadsheets
+- **Duplicate Prevention**: Automatic validation and visual feedback
+
+### Magic Square Classification
+
+The app classifies magic squares into the following categories:
+
+| Rank | Class | Count | Cosmic Probability |
+|------|-------|-------|-------------------|
+| **UR** | Ultra Pan-Magic | 64 | ~1 in 330 billion |
+| **SSR** | D4-Invariant Ultra | 64 | ~1 in 330 billion |
+| **SR** | Ultra Magic | 64 | ~1 in 330 billion |
+| **SR** | Infinite Alternating | 128 | ~1 in 160 billion |
+| **R** | Pan-Magic | 320 | ~1 in 65 billion |
+| **N** | Regular Magic | 6,400 | ~1 in 3.3 billion |
+
+**Total**: 7,040 magic squares out of 16! ≈ 2.09×10¹³ possible arrangements
+
+### Advanced Analysis
+
+1. **Line Sums**: All 16 lines (4 rows + 4 columns + 8 pan-diagonals)
+2. **Matrix Properties**: Trace, rank, determinant, eigenvalues
+3. **Power Sum Analysis**: 1st, 2nd, and 3rd power sums across all lines
+4. **Visual Explanation**: Interactive visualization of pan-diagonals
+
+## 🔬 Mathematical Concepts
+
+### Ultra-Magic Squares
+A magic square A is **ultra-magic** if:
+```
+A³ = 9826·J
+```
+where J is a 4×4 matrix of all ones, and 9826 = 34³/4.
+
+### Pan-Magic Squares
+A magic square where all **pan-diagonals** (wrapped diagonals in a toroidal structure) sum to 34, in addition to regular rows, columns, and diagonals.
+
+### Infinite Alternating Magic Squares
+Magic squares where the **Alternating Power Difference (APD)** equals zero for all power degrees:
+```
+APD_m(A) = Σ sgn(σ) · f(σ)^m = 0  (∀m ≥ 1)
+```
+This represents the ultimate algebraic balance between even and odd permutations.
+
+**Important**: Pan-magic and infinite alternating properties are mutually exclusive.
+
+## 📁 Project Structure
+```
+.
+├── README.md
+├── README_ja.md
+├── generate_final_html.py          # HTML generator (Google Colab compatible)
+├── verify_and_correct_magic_squares.py  # Database verification tool
+├── 7040_magic_squares_final.csv    # Complete magic square database
+├── magic_square_final.html         # Standalone web application
+└── docs/
+    └── images/                     # Screenshots and diagrams
+```
+
+## 🚀 Quick Start
+
+### Option 1: Use Pre-built HTML (Recommended)
+
+1. Download `magic_square_final.html`
+2. Open it in any modern web browser
+3. Start exploring magic squares!
+
+### Option 2: Generate from Source
+
+#### Requirements
+- Python 3.8+
+- Required packages: `csv`, `json`, `math.js` (loaded via CDN in HTML)
+
+#### Steps
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/yourusername/magic-square-lab.git
+cd magic-square-lab
+```
+
+2. **Generate HTML**
+```bash
+python generate_final_html.py
+```
+
+3. **Open the generated HTML**
+```bash
+# The file magic_square_final.html will be created
+# Open it in your browser
+```
+
+### Option 3: Run in Google Colab
+
+1. Upload `generate_final_html.py` and `7040_magic_squares_final.csv` to Google Colab
+2. Run the Python script
+3. Download the generated HTML file
+
+## 📊 Database Verification
+
+To verify or regenerate the magic square database:
+```bash
+python verify_and_correct_magic_squares.py
+```
+
+This script:
+- Validates all 7,040 magic squares
+- Calculates APD (Alternating Power Difference) for each
+- Verifies ultra-magic properties using matrix operations
+- Checks pan-diagonal sums
+- Generates a corrected CSV file
+
+## 🎮 How to Use
+
+### Manual Input
+1. Click cells in the 4×4 grid
+2. Select numbers from the palette (1-16)
+3. Click "🔍 解析開始 (Analyze)" when all 16 cells are filled
+
+### Copy & Paste
+1. Create a 4×4 table in Excel or similar
+2. Copy the range (Ctrl+C / Cmd+C)
+3. Click the top-left cell in the app
+4. Paste (Ctrl+V / Cmd+V)
+
+### Explore Results
+- View rarity ranking and cosmic probability
+- Check all line sums (16 lines total)
+- Examine matrix properties (eigenvalues, determinant, etc.)
+- Analyze power sum patterns
+
+## 📱 Browser Compatibility
+
+- ✅ Chrome (Desktop/Mobile)
+- ✅ Firefox (Desktop/Mobile)
+- ✅ Safari (Desktop/iOS)
+- ✅ Edge
+- ⚠️ Paste function works best on desktop browsers
+
+## 🧮 Mathematical Background
+
+### D₄ Dihedral Group
+The 8 transformations (4 rotations + 4 reflections) applied to each of the 880 base forms yield all 7,040 magic squares.
+
+### APD Theory
+The **Alternating Power Difference** is defined as:
+```
+APD_m(f) = Σ_{σ∈S_n} sgn(σ) · f(σ)^m
+```
+
+Where:
+- S_n is the symmetric group
+- sgn(σ) is the sign of permutation σ
+- f(σ) = Σ A_{i,σ(i)} (sum along permutation σ)
+
+**Infinite alternating magic squares** have APD_m = 0 for all m ≥ 1.
+
+## 📚 References
+
+- Frénicle, B. (1693). *Des quarrez ou tables magiques*
+- Andrews, W. S. (1917). *Magic Squares and Cubes*
+- APD Theory: Original research on algebraic invariants of magic squares
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+### Areas for Contribution
+- Additional magic square properties analysis
+- Performance optimization
+- Visualization improvements
+- Documentation enhancements
+- Test coverage
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- Math.js library for matrix calculations
+- The mathematical community for magic square research
+- All contributors and testers
+
+## 📧 Contact
+
+For questions, suggestions, or bug reports, please open an issue on GitHub.
+
+---
+
+**Note**: Finding a magic square by random input has a probability of ~1 in 3 billion. If you succeed, consider buying a lottery ticket! 🎰
+
+------------------------------------------------
+日本語版
 # 4×4魔方陣探索ラボ
 
 高度な数学的解析機能を備えた、4×4魔方陣の発見・解析・分類のためのインタラクティブWebアプリケーション
